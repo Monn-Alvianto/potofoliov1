@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio — Luar Angkasa</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="#">Astro<span class="accent">folio</span></a>
+      <img class="avatar header-avatar" src="assets/foto saya.jpg" alt="Foto Raihan" id="avatar">
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="starfield" aria-hidden="true"></div>
+      <div class="hero-inner container">
+        <div class="hero-text">
+          <h1>Halo, saya <span class="accent"><span class="typed"
+                data-words="Raihan,Network Engineer,Front-End Enthusiast"></span></span></h1>
+          <p class="lead">Dari mengelola infrastruktur jaringan fisik hingga merangkai kode visual. Saya menggabungkan keandalan teknis dengan kreativitas antarmuka web</p>
+          <div class="cta">
+            <a class="btn primary" href="#projects">Project</a>
+            <a class="btn ghost" href="CV.pdf" download>Download CV</a>
+            >
+          </div>
+        </div>
+        <div class="hero-art">
+          <svg class="planet" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <radialGradient id="g" cx="30%" cy="30%">
+                <stop offset="0%" stop-color="#ffd89b" />
+                <stop offset="100%" stop-color="#19547b" />
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="70" fill="url(#g)"></circle>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects container">
+      <h2 class="section-title">Projek Terbaru</h2>
+      <div class="grid">
+        <article class="card" data-id="1">
+          <div class="card-media" style="background-image: linear-gradient(135deg,#1f2937 0%,#111827 100%);">
+            <span class="card-tag">Expertise</span>
+          </div>
+          <div class="card-body">
+            <h3>Network Engineering</h3>
+            <p>Berpengalaman dalam instalasi hardware, konfigurasi topologi jaringan, serta pemeliharaan server dan perangkat jaringan. Ahli dalam mendiagnosis masalah konektivitas dan memastikan infrastruktur berjalan stabil.</p>
+            <div class="card-actions">
+              <button class="btn small" data-action="open" data-id="1">Detail</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-id="2">
+          <div class="card-media" style="background-image: linear-gradient(135deg,#512da8 0%,#0f172a 100%);">
+            <span class="card-tag">Learning</span>
+          </div>
+          <div class="card-body">
+            <h3>Web Interface & Layout</h3>
+            <p>Membangun tampilan web yang responsif dan interaktif menggunakan HTML, CSS, dan JavaScript modern. Fokus pada struktur kode yang rapi serta antarmuka yang ramah pengguna (user-friendly)</p>
+            <div class="card-actions">
+              <button class="btn small" data-action="open" data-id="2">Detail</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-id="3">
+          <div class="card-media" style="background-image: linear-gradient(135deg,#0ea5e9 0%,#062b38 100%);">
+            <span class="card-tag">Specialty</span>
+          </div>
+          <div class="card-body">
+            <h3>Hardware & Tech Support</h3>
+            <p>Memiliki kemampuan teknis kuat dalam perbaikan perangkat keras (hardware) dan troubleshooting sistem komputer. Mampu memberikan solusi teknis yang cepat dan efisien untuk kebutuhan operasional harian.</p>
+            <div class="card-actions">
+              <button class="btn small" data-action="open" data-id="3">Detail</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about container">
+      <h2 class="section-title">Tentang Saya</h2>
+      <div class="about-grid">
+        <div>
+          <p>Halo! Saya adalah seorang Network Engineer dan Teknisi yang memiliki ketertarikan besar pada dunia Web Development. Dengan latar belakang teknis yang kuat dalam mengelola jaringan dan infrastruktur TI, saya telah mengembangkan keterampilan dalam menciptakan pengalaman web yang menarik dan fungsional.
+          </p>
+          <div class="skills">
+            <div class="skill"><label>Structure & Styling</label>
+              <div class="bar">
+                <div class="bar-fill" data-fill="70%"></div>
+              </div>
+            </div>
+            <div class="skill"><label>DOM Manipulation & Logic</label>
+              <div class="bar">
+                <div class="bar-fill" data-fill="40%"></div>
+              </div>
+            </div>
+            <div class="skill"><label>Networking & Troubleshooting</label>
+              <div class="bar">
+                <div class="bar-fill" data-fill="80%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <ul>
+            <li>💻 Hardware & Network Troubleshooting</li>
+            <li>🌐 Web Layout & Responsive Design</li>
+            <li>🚀 Fast Learner & Problem Solver</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+<section id="contact" class="contact container">
+  <h2 class="section-title">Mari Terhubung</h2>
+
+  <form id="contactForm" class="contact-form" novalidate>
+    <label>
+      Nama
+      <input id="name" name="name" type="text" placeholder="Nama Anda" required>
+    </label>
+
+    <label>
+      Email
+      <input id="email" name="email" type="email" placeholder="email@contoh.com" required>
+    </label>
+
+    <label>
+      Pesan
+      <textarea id="message" name="message"
+        placeholder="Tertarik mendiskusikan topologi jaringan atau kolaborasi projek web? Jangan ragu untuk menyapa saya."
+        required></textarea>
+    </label>
+
+    <div class="form-actions">
+      <button class="btn primary" type="submit" onclick="sendMail()">Kirim</button>
+    </div>
+
+    <div class="form-msg" aria-live="polite"></div>
+  </form>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2026 monn — project pengembangan portofolio✨</div>
+  </footer>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-body">
+      <button class="modal-close" aria-label="Close">×</button>
+      <div class="modal-content"></div>
+    </div>
+  </div>
+  </body>
+<script type='text/javascript' src='https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js'></script>
+<script type='text/javascript'>
+  (function(){
+     emailjs.init('n8-gnBl5MCbp5nEdJ');
+  })();
+</script>
+ <script src="script.js"></script>
+ <script src="email.js"></script>
+</html>

@@ -1,0 +1,507 @@
+/* Space-themed responsive styles */
+:root {
+  --bg: #05060a;
+  --card: #0b1220;
+  --accent: #6ad1ff;
+  --muted: #9aa4b2;
+  --glass: rgba(255, 255, 255, 0.04);
+  --max-width: 1100px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  background: var(--bg);
+}
+body {
+  min-height: 100%;
+  margin: 0;
+  background: transparent;
+  color: #e6eef6;
+}
+
+.star-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+  transition: opacity 0.45s ease;
+}
+.star-canvas.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ensure main content stacks above canvas */
+.topbar,
+.hero-inner,
+.projects,
+.about,
+.contact,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(6px);
+  z-index: 40;
+}
+
+.topbar .container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.logo {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo .accent {
+  color: var(--accent);
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.06);
+  margin-left: 12px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
+  background: #081219;
+}
+
+.header-avatar {
+  margin-left: 1rem;
+}
+
+.avatar-large {
+  max-width: 320px;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto;
+}
+
+.nav {
+  margin-left: auto;
+  display: flex;
+  gap: 1rem;
+}
+
+.nav a {
+  color: #dce9f6;
+  text-decoration: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+}
+
+.nav a:hover {
+  background: var(--glass);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: inherit;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #cfefff;
+  margin: 4px 0;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 0;
+}
+
+.starfield {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(2px 2px at 20% 10%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 40%, #8ab0ff, transparent),
+    radial-gradient(1px 1px at 30% 70%, #ffffff, transparent);
+  background-size: 600px 600px, 400px 400px, 800px 800px;
+  animation: drift 40s linear infinite;
+  opacity: 0.35;
+}
+
+@keyframes drift {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+
+  to {
+    background-position: -10000px 5000px, 8000px -6000px, -12000px 3000px;
+  }
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin: 0;
+}
+
+.lead {
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn.primary {
+  background: linear-gradient(90deg, var(--accent), #8a7bff);
+  color: #041022;
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: inherit;
+}
+
+.btn.small {
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.hero-art {
+  display: flex;
+  justify-content: center;
+}
+
+.planet {
+  width: 220px;
+  height: auto;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.6));
+  transform: rotate(-12deg);
+}
+
+/* Projects */
+.section-title {
+  font-size: 1.3rem;
+  margin: 0 0 1rem;
+  color: #cfe6ff;
+}
+
+.projects .grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6);
+}
+
+.card-media {
+  height: 140px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.card-tag {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.card-body {
+  padding: 1rem;
+}
+
+.card-actions {
+  margin-top: 0.6rem;
+}
+
+/* About */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.5rem;
+}
+
+/* Contact form */
+.contact-form {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 540px;
+}
+
+.contact-form label {
+  display: block;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+}
+
+.form-actions {
+  margin-top: 0.5rem;
+}
+
+/* Footer */
+.site-footer {
+  padding: 1.2rem 0;
+  color: #9fb8cf;
+  text-align: center;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.78); /* slightly darker */
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  z-index: 99999; /* ensure modal sits above all content */
+}
+
+.modal[aria-hidden="false"] {
+  display: flex;
+}
+
+.modal-body {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  padding: 1rem;
+  border-radius: 12px;
+  max-width: 700px;
+  width: 100%;
+  z-index: 100000; /* make sure modal content is above overlay and other elements */
+}
+
+.modal-close {
+  float: right;
+  background: none;
+  border: 0;
+  font-size: 1.4rem;
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .projects .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+    margin-left: auto;
+  }
+
+  .projects .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .planet {
+    width: 160px;
+  }
+}
+
+/* Interactive elements: cards */
+.card {
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 0.28s;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 14px 40px rgba(2, 6, 23, 0.7);
+}
+
+/* Small utilities */
+.lead,
+.muted {
+  color: var(--muted);
+}
+
+/* Small utilities */
+.lead,
+.muted {
+  color: var(--muted);
+}
+
+/* Typing animation */
+.typed {
+  border-right: 2px solid rgba(255, 255, 255, 0.12);
+  padding-right: 6px;
+}
+
+.typed::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 18px;
+  margin-left: 4px;
+  vertical-align: middle;
+  background: linear-gradient(90deg, #fff 0 50%, transparent 50%);
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.15;
+  }
+}
+
+/* Hero actions */
+.hero-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.icon-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 0;
+  padding: 0.5rem;
+  border-radius: 10px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* Skills */
+.skills {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.skill label {
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+.bar {
+  background: rgba(255, 255, 255, 0.03);
+  height: 12px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), #8a7bff);
+  transition: width 1s ease;
+}
+
+.about-cta {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* Modal demo tweaks */
+.modal-body.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.demo-canvas {
+  background: #000;
+  border-radius: 8px;
+  min-height: 160px;
+}
+
+/* Theme light */
+:root.light {
+  --bg: #f6f9ff;
+  --card: #ffffff;
+  --accent: #2b6cf6;
+  color: #06283d;
+}
+
+:root.light .topbar {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+:root.light .logo {
+  color: var(--accent);
+}
+
+/* small transitions */
+* {
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
